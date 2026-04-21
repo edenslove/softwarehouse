@@ -1,13 +1,27 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+public class Main {
+    public static void main(String[] args) {
+        ZespolProjektowy zespol = new ZespolProjektowy("Campus App");
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+        Pracownik p1 = new Programista("E-101", "Anna", "Maj", 12000.0, "Java", 4);
+        Pracownik p2 = new Tester("E-201", "Piotr", "Lis", 9800.0, true, 25);
+        Pracownik p3 = new Programista("E-102", "Karol", "Wojcik", 11500.0, "Kotlin", 3);
+
+        zespol.dodajPracownika(p1);
+        zespol.dodajPracownika(p2);
+        zespol.dodajPracownika(p3);
+
+        zespol.wypiszSkladZespolu();
+        System.out.println("Łączny koszt zespołu: " + zespol.policzLacznyKoszt());
+
+        System.out.println(p1.przedstawSie());
+        System.out.println(p2.przedstawSie());
+
+        if (p1 instanceof Programista) {
+            Programista programista = (Programista) p1;
+            programista.wypiszTechnologie();
+        }
+
+        System.out.println(p2.equals(new Tester("E-201", "Inne", "Dane", 9000.0, false, 10)));
+        System.out.println(p2);
+    }
 }
